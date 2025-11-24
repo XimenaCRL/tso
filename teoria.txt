@@ -1,0 +1,71 @@
+APLICADO Y COMPROBADO EN EL SISTEMA OPERSTIVO OPENSUSE LINUX 
+
+#llamdas al sistemas (funciones del sistema interactua con hardware) 
+	abort(); 		=> funcion para terminar de forma abrupta es como un ctrl + c
+	getuid()		=> funcion para obtene4r el id de usuario
+	getgid()		=> funcion para obtene4r el id de grupo
+	getlogin()		=> funcion para obteneer el ususairio logeados
+	exit(EXIT_FAILURE)=> sale de forma normal
+	fopen("foobar", "f") => abre el archivo foobar una archivo muy comun 
+	perror("fopen") => mensaje de error si falla en el archivo el mensaje es del sistema 
+	fclose(pfile)	=> cierra el archivo q abre
+
+	newdir argc=> tamanio dela cantidad de comandos		=>	cp use.c  /tmp        (COMO ARGUMENTO EN ESTE CASO ESTA MKDIR ENTONCES SOLO HAY Q MADAR EL NOMBRE DEL ARCHIVO EN EL ARGUMENTP)
+		   *argv=> array de los comandos				=>	0	1		2			(SIEMPRE PREGUNTAR SI ES <0 YA QUE SON CIDIGOS NUMERICOS YA Q SI ES - HAY UN ERROR)
+	
+
+	mode_t = 0777; 								=> variable con el permiso para el archivo 
+	open("empty.file", O_CREAT, 0777)			=> crea el archivo  
+	system ("ls -l empty.file");				=> funcion para eejcutar comandos de terminal adentro
+
+
+	man System_call => para pedir ayuda en codigos de error 
+	manejo de ususarios 
+	/etc/passwd => archivo donde puedes ver a los ususarios del sistema 
+					nombre, id_uario, id_grupo, nombre de la cuenta, la carpeta de trabajo home/, shell q usa 
+	/etc/group  => archivp donmde estan todos los grupos de ususarios  se manejan grupos primario y grupos secundarios 
+
+
+#Permisos 
+	chmod 0777 file.txt  => cambia los permisos de un archivo
+
+#procesos
+	fork() => funcion para crear procesos (crea el proceso crear)
+
+		ps ax | gresp (id, nombre o lo q quieras del proceso)   => para mostrar la tabla de procesos 
+		<defunct>   				=> procesos zombie , es un estado inactivo hasta q el proceso padre temrine ( no le importa el kill ya q no muere XD)
+
+		kill -9  (id_proceso) 			=> para terminar un proceso se envia una senial la mas comun es la 9 
+
+	waitpid(child, &status, 0)  => espera por q un proceso cambia de estado (si el procesos hijo es infinito el proceso padre se queda bloqueado)
+
+	kill(id_proceso, senial)
+
+#HILOS
+	#- Se crean hilos de ejecucion y cada proceso se ejcuta en un hilo y el otro hilo espera a q acabe corre en base a un bloque de hilo y haci 
+	no hay choques ni nada en base de ejecucion solo se la pasan esperando sus procesos para q puedan coordinar y no haber choques 
+	(hay full procesos dentro del hilo principal basados en subprocesos (metodos) separar las funciones y corren separados en un hilo corre\
+	y en otro hilo corre B y haci se administra la memoria), Mo es secuencial si o si se cumple la cantidad definida pero no tiene un prden 
+	secuencial ya que puede que primero ejecute hilo a antes q B y haci LOS HILOS CORREN DE FORMA INDEPENDIENTE 
+	un hilo es un subproceso de una unidad de computadora que puede correr de forma independiente
+	Hilos ya se ejecutan a nivel de proceso 
+	Lenguaje de alto nivel => cuaolqueir lenguaje moderno
+	Lenguaje de bajo nivel => asembler  ( se manjea contenido en y desde memeoria )
+	Concurrencia: ejecucio  en paralelos con acceso a recursos  compartidos (pseudoparalelo)
+
+	variables compartidas que tiene acceso compartido y uno lo lee antes del otro proceso  ambos procesos tratan de actualizar la variave al mismo 
+	tiempo actualizar cuando el otro ha terminado 
+
+	Region critica= el acceso a la variable global => Solucion: garantizar que solo un hilo ejecute luego otro y haaci 
+					Condiciones de solucion: 
+											Ausensia de postergacion indefinica => no debe haber discriminacion
+											Entrada eventual => si entra tiene que salir no se puede quedar en la regiun critica 
+
+	Espera Ocupada => 
+		alternancia estricta = turno = 0 , turno !=0
+
+	pthread_t 			=> declara variables de tipo hilo
+	pthread_create 		=> crea hilo
+	pthread_join		=> espera a q un hilo termine
+
+	-lpthread 			=> al momento de compilar tienes que hacer la llamdas 

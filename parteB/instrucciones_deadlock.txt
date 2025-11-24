@@ -1,0 +1,4 @@
+P1 S R1
+P2 S R2
+P1 S R2
+P2 S R1
